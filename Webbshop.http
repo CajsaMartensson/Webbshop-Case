@@ -1,0 +1,31 @@
+@base = http://localhost:5000
+
+### Alla produkter
+GET {{base}}/products
+
+### Skapa en varukorg (kopiera "id" från svaret till @cart nedan)
+POST {{base}}/carts
+
+###
+@cart = KLISTRA-IN-VARUKORGENS-ID-HAR
+
+### Lägg en produkt i varukorgen
+POST {{base}}/carts/{{cart}}/items
+Content-Type: application/json
+
+{ "productId": 1, "quantity": 1 }
+
+### Visa varukorgen
+GET {{base}}/carts/{{cart}}
+
+### Checka ut
+POST {{base}}/carts/{{cart}}/checkout
+
+### Visa en order
+GET {{base}}/orders/1000
+
+### Admin: ändra pris och lager
+PUT {{base}}/admin/products/1
+Content-Type: application/json
+
+{ "price": 899, "stock": 2 }
