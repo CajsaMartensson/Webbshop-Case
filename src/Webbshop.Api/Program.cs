@@ -48,14 +48,6 @@ app.MapDelete("/carts/{cartId:guid}/items/{productId:int}", (Guid cartId, int pr
 
 // ---------- Order ----------
 
-app.MapPost("/carts/{cartId:guid}/checkout", (Guid cartId, OrderService orders) =>
-{
-    var result = orders.Checkout(cartId);
-    return result.Success
-        ? Results.Created($"/orders/{result.Value!.Id}", result.Value)
-        : Results.BadRequest(new { error = result.Error });
-});
-
 app.MapGet("/orders/{id:int}", (int id, OrderService orders) =>
 {
     var order = orders.GetOrder(id);
