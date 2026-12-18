@@ -35,18 +35,22 @@ Då är det alltid en rad per produkt och lagerkontrollen jämför rätt total.
 - Tre tester: procentkod syns på ordern (med gemener), ogiltig kod rör inte lagret, fast rabatt kapas vid subtotalen.
 
 ## Vad hann du inte, eller valde bort?
-
+- Utgångsdatum och max antal användningar per rabattkod (om det önskas) prioriterade jag inte
+- Att kombinera olika rabattkoder, hur de skulle funka.
 
 ## Vad märkte du i koden?
 Något du tycker är bra, något som ser konstigt ut eller som du skulle ändra, och en fråga du skulle vilja ställa till den som skrev koden.
 
-- Bra:
-- Konstigt:
-- Fråga:
+
+- Bra: Tydlig uppdelning i koden
+- Konstigt: Saknar inloggning för admin. Såg att det låg under TODO, men just nu kan vem som helst ändra priser osv. 
+- Fråga: Ska lagret reserveras när något läggs i varukorgen, eller räcker det att kontrollera vid köp? I dag kan två kunder ha samma sista produkt i korgen, och bara en av dem får köpa.
 
 ## AI och andra hjälpmedel
 Vad använde du till exempel ChatGPT, Copilot eller Google till? Var det något förslag du valde bort?
-
+- Jag använde Claude som bollplank och hjälp: att hitta orsaken till lagerbuggen, förslag på hur rättningen och testerna kunde se ut, och hjälp med Git-kommandon.
+- Jag valde bort förslag som att ändra andra delar i koden så att den skulle bli mer "verklighetstrogen". Jag upplevde att AI ville lösa ALLA problem och inte bara det jag bad om.
 
 ## Tid
 Ungefär hur lång tid lade du totalt?
+Ungefär 90 minuter, då inklusive tråkigt git-strul jag stötte på som tog ca 15 min att lösa. Men det är sånt som ingår har jag förstått!
