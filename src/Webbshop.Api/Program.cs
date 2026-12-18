@@ -62,6 +62,15 @@ app.MapGet("/orders/{id:int}", (int id, OrderService orders) =>
     return order is null ? Results.NotFound() : Results.Ok(order);
 });
 
+app.MapPost("/carts/{cartId:guid}/checkout", (Guid cartId, CheckoutRequest? request, OrderService orders) =>
+{
+    var result = orders.Checkout(cartId, request?.DiscountCode);
+    return result.Success
+        ? Results.Created($"/orders/{result.Value!.Id}", result.Value)
+        : Results.BadRequest(new { error = result.Error });
+});
+
+
 // ---------- Admin ----------
 
 // TODO: lägg till inloggning innan vi går live
@@ -79,6 +88,7 @@ app.Run();
 
 public record AddItemRequest(int ProductId, int Quantity);
 public record UpdateProductRequest(decimal Price, int Stock);
+public record CheckoutRequest(string? DiscountCode);
 
 // Gör Program synlig för testprojektet
 public partial class Program { }
