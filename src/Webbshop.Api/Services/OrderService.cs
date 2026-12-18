@@ -17,7 +17,7 @@ public class OrderService
         return _store.Orders.FirstOrDefault(o => o.Id == orderId);
     }
 
-    public Result<Order> Checkout(Guid cartId)
+    public Result<Order> Checkout(Guid cartId, string? discountCode = null)
     {
         var cart = _store.Carts.FirstOrDefault(c => c.Id == cartId);
         if (cart == null)
@@ -35,6 +35,15 @@ public class OrderService
             var product = _store.Products.First(p => p.Id == item.ProductId);
             if (item.Quantity > product.Stock)
                 return Result<Order>.Fail($"Det finns bara {product.Stock} st {product.Name} i lager.");
+        }
+
+        DiscountCode? discount = null;
+        if (!string.IsNullOrWhiteSpace(discountCode))
+        {
+            discount = _store.DiscountCodes.FirstOrDefault(d =>
+                string.Equals(d.Code, discountCode.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (discount == null)
+                return Result<Order>.Fail("Rabattkoden är ogiltig.");
         }
 
         var order = new Order
@@ -59,8 +68,21 @@ public class OrderService
         }
 
         order.Subtotal = order.Lines.Sum(l => l.UnitPrice * l.Quantity);
+
+        if (discount != null)
+        {
+            var amount = discount.Type == DiscountType.Percent
+                ? Math.Round(order.Subtotal * discount.Value / 100m, 2)
+                : discount.Value;
+
+            // The discount can never be larger than the price of the goods
+            order.Discount = Math.Min(amount, order.Subtotal);
+            order.DiscountCode = discount.Code;
+        }
+
+        // Shipping is based on the subtotal before discount
         order.Shipping = order.Subtotal >= 500 ? 0 : 49;
-        order.Total = order.Subtotal + order.Shipping;
+        order.Total = order.Subtotal - order.Discount + order.Shipping;
 
         cart.IsCheckedOut = true;
         _store.Orders.Add(order);
