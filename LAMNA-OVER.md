@@ -19,10 +19,20 @@ Då är det alltid en rad per produkt och lagerkontrollen jämför rätt total.
 
 ## Ärende 2: Rabattkoder
 **Vilka antaganden gjorde du?**
-
+- Rabatterna är antigen procent eller fast belopp.
+- Rabatterna gäller varorna (subtotal), inte frakten.
+- Frakten räkns på subtotalen före rabatt, så att kunden inte tappar fri frakt (över 500kr) på grund av rabatt.
+- Koden ska anges vid utcheckning och koden skiljer inte på stora eller små bokstäver
+- Rabatten kan aldrig bli större än vad varorna kostar, så det exempelvis inte blir "-800kr att betala".
+- En ogiltlig kod ger felmeddelande och ingen order skapas, så användaren inte tror att rabatten har gått igenom och lagersaldos påverkas inte.
+- Rabattkoderna ligger hårdkodade just nu, precis som produkterna. 
 
 **Vad byggde du?**
-
+- Ny modell `DiscountCode` med typ (procent eller fast belopp) och värde.
+- Tre koder i `Store`: JUL20 (20 %), KALLE-ANKA-KL15 (15 %) och LUSSEKATT50 (50 kr).
+- `Checkout` tar en valfri rabattkod, validerar den innan något ändras (lager, order) och sparar kod och rabattbelopp på ordern.
+- Checkout-endpointen tar emot `discountCode` i body. Anrop utan body fungerar som förut.
+- Tre tester: procentkod syns på ordern (med gemener), ogiltig kod rör inte lagret, fast rabatt kapas vid subtotalen.
 
 ## Vad hann du inte, eller valde bort?
 

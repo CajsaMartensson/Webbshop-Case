@@ -1,4 +1,5 @@
 using Webbshop.Api.Data;
+using Webbshop.Api.Models;
 using Webbshop.Api.Services;
 using Xunit;
 
@@ -69,5 +70,44 @@ public class OrderServiceTests
 
         Assert.False(result.Success);
         Assert.Equal(2, _store.Products.Single(p => p.Id == 1).Stock); // stock must be untouched
+    }
+
+    [Fact]
+    public void Checkout_WithPercentCode_ReducesTotalAndShowsDiscountOnOrder()
+    {
+        var cart = _carts.CreateCart();
+        _carts.AddItem(cart.Id, productId: 4, quantity: 1); // Powerbank, 399 kr
+
+        var result = _orders.Checkout(cart.Id, "jul20"); // gemener: ska också fungera
+
+        Assert.True(result.Success);
+        Assert.Equal("JUL20", result.Value!.DiscountCode);
+        Assert.Equal(79.80m, result.Value.Discount);
+        Assert.Equal(399m - 79.80m + 49m, result.Value.Total); // frakt 49 eftersom subtotal < 500
+    }
+
+    [Fact]
+    public void Checkout_WithInvalidCode_FailsAndKeepsStock()
+    {
+        var cart = _carts.CreateCart();
+        _carts.AddItem(cart.Id, productId: 2, quantity: 1); // USB-C-laddare, 40 i lager
+
+        var result = _orders.Checkout(cart.Id, "FINNS-INTE");
+
+        Assert.False(result.Success);
+        Assert.Equal(40, _store.Products.Single(p => p.Id == 2).Stock); // lagret ska vara orört
+    }
+
+    [Fact]
+    public void Checkout_WithFixedCodeLargerThanSubtotal_DiscountIsCappedAtSubtotal()
+    {
+        _store.DiscountCodes.Add(new DiscountCode { Code = "STOR", Type = DiscountType.FixedAmount, Value = 1000m });
+        var cart = _carts.CreateCart();
+        _carts.AddItem(cart.Id, productId: 3, quantity: 1); // Mobilskal, 149 kr
+
+        var result = _orders.Checkout(cart.Id, "STOR");
+
+        Assert.Equal(149m, result.Value!.Discount);
+        Assert.Equal(49m, result.Value.Total); // bara frakten kvar
     }
 }

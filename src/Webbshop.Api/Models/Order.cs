@@ -9,6 +9,8 @@ public class Order
     public decimal Shipping { get; set; }
     public decimal Total { get; set; }
     public DateTime CreatedAt { get; set; }
+    public string? DiscountCode { get; set; }
+    public decimal Discount { get; set; }
 }
 
 public class OrderLine
