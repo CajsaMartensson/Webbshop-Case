@@ -54,4 +54,20 @@ public class OrderServiceTests
         Assert.Equal(49m, result.Value!.Shipping);
         Assert.Equal(198m, result.Value!.Total);
     }
+
+    [Fact]
+    public void Checkout_WhenSameProductIsAddedInSeveralSteps_FailsAndKeepsStock()
+    {
+        var cart = _carts.CreateCart();
+
+        // Hörlurar: 2 i lager. Lägg till 1 + 1 + 1 = 3 i separata anrop.
+        _carts.AddItem(cart.Id, productId: 1, quantity: 1);
+        _carts.AddItem(cart.Id, productId: 1, quantity: 1);
+        _carts.AddItem(cart.Id, productId: 1, quantity: 1);
+
+        var result = _orders.Checkout(cart.Id);
+
+        Assert.False(result.Success);
+        Assert.Equal(2, _store.Products.Single(p => p.Id == 1).Stock); // stock must be untouched
+    }
 }
