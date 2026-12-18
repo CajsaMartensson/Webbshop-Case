@@ -9,6 +9,7 @@ public class Store
     public List<Product> Products { get; } = new();
     public List<Cart> Carts { get; } = new();
     public List<Order> Orders { get; } = new();
+    public List<DiscountCode> DiscountCodes { get; } = new();
 
     private int _nextOrderId = 1000;
 
@@ -23,6 +24,17 @@ public class Store
             new Product { Id = 2, Name = "USB-C-laddare 30W", Price = 249m, Stock = 40 },
             new Product { Id = 3, Name = "Mobilskal, svart", Price = 149m, Stock = 25 },
             new Product { Id = 4, Name = "Powerbank 10 000 mAh", Price = 399m, Stock = 8 },
+
+        });
+
+        store.DiscountCodes.AddRange(new[]
+        {
+            //20% rabatt
+            new DiscountCode { Code = "JUL20", Type = DiscountType.Percent, Value = 20m },
+            //15% rabatt
+            new DiscountCode { Code = "KALLE-ANKA-KL15", Type = DiscountType.Percent, Value = 15m },
+            //50kr rabatt
+            new DiscountCode { Code = "LUSSEKATT50", Type = DiscountType.FixedAmount, Value = 50m },
         });
         return store;
     }
