@@ -52,8 +52,8 @@ Välj ett av sätten:
 
 ## Vad händer sen
 
-1. **Följdfrågor (ca 15 min).** Du får tre korta frågor om din egen kod. Svara med egna ord, utan hjälpmedel. Det finns inga kuggfrågor, vi vill bara höra hur du tänker.
-2. **En kommentar att åtgärda (ca 15 min).** Bedömaren ger dig en kommentar på koden, ungefär som i en kodgranskning. Du rättar och skickar in igen.
-3. **Din profil.** En bedömare som inte vet vem du är skriver en profil om vad du har visat. Profilen är din, och du väljer själv om den ska visas för företag.
+1. **Videosamtal med bedömaren (ca 20 min).** Du får tre korta frågor om din egen kod. Svara med egna ord. Det finns inga kuggfrågor, vi vill bara höra hur du tänker. I slutet av samtalet får du en kommentar på koden, ungefär som i en kodgranskning.
+2. **Förbättringsrundan.** Du rättar det som kommentaren gäller och pushar en commit inom ett dygn.
+3. **Din profil.** Synergy skriver en profil på en sida utifrån bedömningen. Profilen är din: du läser och godkänner den innan den visas för något företag.
 
 Lycka till!

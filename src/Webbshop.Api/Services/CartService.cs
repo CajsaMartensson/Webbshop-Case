@@ -40,7 +40,12 @@ public class CartService
         if (quantity <= 0)
             return Result<Cart>.Fail("Antal måste vara minst 1.");
 
-        cart.Items.Add(new CartItem { ProductId = productId, Quantity = quantity });
+        var existing = cart.Items.FirstOrDefault(i => i.ProductId == productId);
+        if (existing != null)
+            existing.Quantity += quantity;
+        else
+            cart.Items.Add(new CartItem { ProductId = productId, Quantity = quantity });
+
         return Result<Cart>.Ok(cart);
     }
 
